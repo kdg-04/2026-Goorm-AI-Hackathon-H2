@@ -1,0 +1,44 @@
+{
+  "champion": {
+    "model_name": "LogisticRegression",
+    "model_path": "ml/models/recurrence_model.joblib",
+    "model_sha256": "9d6b87b072c22851be77cf609cd19448d27e6160f2fca0c244ee615a2ddcc96b",
+    "cv_method": "spatial_block_cv",
+    "cv_metrics": {
+      "precision_at_20": 1.0,
+      "precision_at_30": 0.9333,
+      "auroc": 0.6725,
+      "ap": 0.586,
+      "hits_at_20": 20
+    },
+    "eval_metrics": {
+      "precision_at_20": 0.95,
+      "precision_at_30": 0.9333,
+      "auroc": 0.683,
+      "ap": 0.6129,
+      "hits_at_20": 19
+    },
+    "feature_columns": [
+      "record_count",
+      "days_since_last_receipt",
+      "days_since_last_completion",
+      "area_mean",
+      "area_max",
+      "area_sum",
+      "cutting_ratio",
+      "internal_recur_count",
+      "internal_early_recur",
+      "lane_count",
+      "is_bidirectional",
+      "nearby_cluster_200m",
+      "taas_accident_250m",
+      "school_500m"
+    ],
+    "n_train_clusters": 1197,
+    "data_version": "daegu_pothole_2025_v1",
+    "git_sha": "f601f9e",
+    "registered_at": "2026-11-28T13:44:44.827558+00:00",
+    "notes": "Phase 0.3 LR Champion. 앙상블 개선 미달 (gain 0.0036 < 0.005, NOISE)"
+  },
+  "history": []
+}

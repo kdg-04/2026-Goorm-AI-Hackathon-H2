@@ -1,0 +1,234 @@
+{
+  "version": "2.0.0",
+  "created": "2026-11-28",
+  "description": "CityFlow AI 도로 보수 비용 단가 카탈로그. 출처별 신뢰도와 적용 범위를 구분한다.",
+  "repair_types": {
+    "pothole_emergency": {
+      "label": "포트홀 긴급보수 (소규모 소파보수 표층)",
+      "standard_spec": "소파보수(표층) C-TYPE",
+      "unit_cost_per_m2_won": {
+        "default": 120000,
+        "range_min": 100000,
+        "range_max": 150000,
+        "components": {
+          "labor_equipment_won": 86950,
+          "ascon_material_5cm_won": 11000,
+          "tack_coat_won": 500,
+          "overhead_rate": 0.25,
+          "subtotal_before_tax_won": 123063,
+          "vat_rate": 0.1,
+          "total_with_tax_won": 135369
+        },
+        "basis": "ESTIMATED",
+        "source": "건설공사 표준품셈 2026, C-TYPE 소파보수(표층) + 아스콘 5cm + 간접비",
+        "source_url": "https://5bunsulgye.co.kr/base/calculation-basis/620",
+        "year": 2026,
+        "region": "전국 (표준품셈)",
+        "note": "가정치. C형은 산발 작업·유효시공 3시간 이상, 기본 50㎡/일. 평균 개소 5㎡ 이하 보정 0.79. 건당 총보수비는 확인 필요."
+      }
+    },
+    "partial_patching": {
+      "label": "부분 패칭 (중규모 소파보수 표층)",
+      "standard_spec": "소파보수(표층) B-TYPE",
+      "unit_cost_per_m2_won": {
+        "default": 55000,
+        "range_min": 45000,
+        "range_max": 65000,
+        "components": {
+          "labor_equipment_won": 31054,
+          "ascon_material_5cm_won": 11000,
+          "tack_coat_won": 500,
+          "overhead_rate": 0.25
+        },
+        "basis": "ESTIMATED",
+        "source": "건설공사 표준품셈 2026, B-TYPE 소파보수(표층) + 아스콘 5cm + 간접비",
+        "source_url": "https://5bunsulgye.co.kr/base/calculation-basis/620",
+        "year": 2026,
+        "region": "전국 (표준품셈)",
+        "note": "가정치. B형 유효시공 5시간 이상, 기본 140㎡/일 등 공법과 작업 여건이 동일한지 확인 필요."
+      }
+    },
+    "milling_overlay": {
+      "label": "절삭 오버레이 (계획 보수)",
+      "standard_spec": "절삭후아스팔트덧씌우기 A-TYPE",
+      "unit_cost_per_m2_won": {
+        "default": 35000,
+        "range_min": 28000,
+        "range_max": 40000,
+        "basis": "ESTIMATED",
+        "source": "대구공공시설관리공단 공개 예산액/계획면적을 참고해 정한 예시 단가",
+        "source_url": "https://www.dgsisul.or.kr/board/adinfo_board/download.php?board_name=adinfo1&idx=809",
+        "year": 2024,
+        "region": "대구",
+        "note": "대면적 계획 재포장. 사업예산 대비 계획면적의 비율이며 집행액과 개별 작업단가는 미확인.",
+        "published_budget_reference": [
+          {
+            "year": 2024,
+            "area_m2": 94600,
+            "unit_won": 28044,
+            "budget_won": 2653000000
+          },
+          {
+            "year": 2023,
+            "area_m2": 80116,
+            "unit_won": 36123,
+            "budget_won": 2894000000
+          }
+        ]
+      }
+    },
+    "overlay": {
+      "label": "덧씌우기 (오버레이)",
+      "standard_spec": "아스팔트 덧씌우기",
+      "unit_cost_per_m2_won": {
+        "default": 32000,
+        "range_min": 25000,
+        "range_max": 37000,
+        "basis": "REFERENCE",
+        "source": "지자체 단가계약 참고값 (Naver 검색 스니펫, 출처 지역 불명)",
+        "year": null,
+        "region": "불명 (대구 아님)",
+        "note": "지역/연도/계약 조건에 따라 달라짐. 대구 단가로 표시하지 않음."
+      }
+    },
+    "full_repaving": {
+      "label": "전면 재포장 (도로복구)",
+      "standard_spec": "소파보수(도로복구) A-TYPE",
+      "unit_cost_per_m2_won": {
+        "default": 90000,
+        "range_min": 70000,
+        "range_max": 120000,
+        "components": {
+          "labor_equipment_won": 59243,
+          "ascon_material_10cm_won": 23500,
+          "overhead_rate": 0.25
+        },
+        "basis": "ESTIMATED",
+        "source": "건설공사 표준품셈 2026, A-TYPE 소파보수(도로복구) + 아스콘 10cm + 간접비",
+        "source_url": "https://5bunsulgye.co.kr/base/calculation-basis/634",
+        "year": 2026,
+        "region": "전국 (표준품셈)"
+      }
+    }
+  },
+  "budget_data": {
+    "daegu_road_repair": {
+      "label": "대구공공시설관리공단 도로포장 보수 사업비",
+      "annual": [
+        {
+          "year": 2024,
+          "budget_won": 2653000000,
+          "area_m2": 94600,
+          "source": "공사감독 실명제",
+          "basis": "PUBLISHED"
+        },
+        {
+          "year": 2023,
+          "budget_won": 2894000000,
+          "area_m2": 80116,
+          "source": "공사감독 실명제",
+          "basis": "PUBLISHED"
+        }
+      ],
+      "note": "4차로 이상 도로 대상 계획 재포장. 긴급보수·차선도색 별도.",
+      "source_url": "https://www.dgsisul.or.kr/board/adinfo_board/download.php?board_name=adinfo1&idx=809"
+    },
+    "daegu_road_maintenance_total": {
+      "label": "대구공공시설관리공단 도로유지보수 총액",
+      "annual": [
+        {
+          "year": null,
+          "budget_won": 8199000000,
+          "note": "포장수선+긴급보수+차선도색 합계, 연도 미상",
+          "basis": "UNKNOWN"
+        }
+      ],
+      "breakdown": {
+        "planned_repair": {
+          "budget_won": 3101000000,
+          "area_m2": 148000,
+          "count": 23
+        },
+        "emergency_repair": {
+          "budget_won": 1770000000,
+          "area_m2": 83000,
+          "count": 31
+        },
+        "lane_marking": {
+          "budget_won": 3328000000,
+          "length_km": 669,
+          "count": 36
+        }
+      },
+      "source_url": "https://portal.dpfc.or.kr/sub.php?Page1=2&Page2=1&Page3=3",
+      "note": "원본·연도 미확인. 추정 또는 사용 가능 예산의 입력으로 사용하지 않음."
+    },
+    "daegu_road_condition": {
+      "label": "대구 도로 상태 등급",
+      "d_grade_pct": 19.0,
+      "e_grade_pct": 5.6,
+      "de_total_pct": 24.6,
+      "source": "매일신문 2025.9.3, 조경구 대구시의원 본회의 발언",
+      "source_url": "https://www.imaeil.com/page/view/2025090313343587240",
+      "year": 2024,
+      "basis": "ACTUAL"
+    },
+    "daegu_pothole_stats": {
+      "label": "대구 포트홀 현황",
+      "five_year_total": 31000,
+      "daily_average": 17,
+      "unrepaired_area_m2_2022": 147000,
+      "safety_incidents_5yr": 137,
+      "compensation_completed": 33,
+      "source": "매일신문 2025.9.3",
+      "source_url": "https://www.imaeil.com/page/view/2025090313343587240",
+      "basis": "ACTUAL"
+    }
+  },
+  "scenarios": {
+    "description": "§9 예산 시나리오 — 아래는 시연용이며 과거 실제 집행잔액을 재현한 것이 아님",
+    "budget_levels_won": [
+      5000000,
+      10000000,
+      30000000,
+      50000000,
+      100000000,
+      300000000
+    ],
+    "sensitivity": {
+      "unit_cost_variation_pct": [
+        10,
+        20,
+        30
+      ],
+      "description": "기본 단가 대비 ±10%, ±20%, ±30% 변동"
+    }
+  },
+  "data_unavailable": [
+    {
+      "item": "조달청 표준시장단가",
+      "action": "g2b.go.kr 접속 후 직접 조회",
+      "reason": "정부 공식 종합 단가 확인"
+    },
+    {
+      "item": "CODIL 표준시장단가",
+      "action": "codil.or.kr 접속 (SSL 오류 해결 후)",
+      "reason": "건설기술연구원 공식 품셈 단가"
+    },
+    {
+      "item": "대구시 세출 도로유지보수비 세부",
+      "action": "jumin.daegu.go.kr 직접 조회 (본인 인증 불필요)",
+      "reason": "대구시 직접 집행 도로 예산 확인"
+    },
+    {
+      "item": "구·군청별 도로 유지보수 예산",
+      "action": "8개 구·군청 재정공시 별도 확인",
+      "reason": "4차로 이하 도로 보수 예산 (공단 관할 외)"
+    },
+    {
+      "item": "월별 포트홀 보수 현황 (2019-2025)",
+      "action": "portal.dpfc.or.kr 사전정보공표 직접 접속",
+      "reason": "계절별 보수 패턴 분석"
+    }
+  ]
+}

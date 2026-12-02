@@ -1,0 +1,68 @@
+# CityFlow AI v2 — D유형(포트홀) 집중 설정
+# A/C 유형은 보류 (v2 범위 밖)
+
+scope: v2  # v2: D유형만, v0.4: 전체
+
+data:
+  pothole_path: data-raw/datagokr/대구_포트홀_2025.csv
+  taas_dir: data-raw/taas
+  school_path: data-raw/datagokr/대구_초중고_위치.csv
+  geojson_path: data-raw/HangJeongDong_ver20260701.geojson
+  # 아래 2개는 ML 피처에서 제외 (2026년 데이터, 시점 누수)
+  # 예산 형평 가중치에만 사용 가능
+  population_path: data-raw/datagokr/대구_행정동별_성연령별_인구_202610.csv  # equity only
+  bus_stop_path: data-raw/datagokr/대구_시내버스정류소.csv  # equity only
+  source_crs: "EPSG:4326"
+  target_crs: "EPSG:5179"
+  timezone: Asia/Seoul
+
+filtering:
+  type1: 도로포장
+  status: 완료
+  exact_duplicate_remove: 7
+
+clustering:
+  link_distance_m: 30
+  duplicate_flag_distance_m: 10
+
+spatial_features:
+  pothole_density_m: 200
+  taas_join_m: 250
+  school_m: 500
+
+temporal:
+  train_features: [2025-01, 2025-03]
+  train_labels: [2025-04, 2025-06]
+  eval_features: [2025-01, 2025-06]
+  eval_labels: [2025-07, 2025-12]
+  taas_max_query_year: 2023
+  require_completed_before_cutoff: true
+
+cv:
+  spatial_block_size_m: 1000
+  spatial_buffer_m: 500
+  n_folds: 5
+  seed: 42
+
+metrics:
+  primary_k: 20
+  secondary_k: 30
+  tie_break: [score_desc, id_asc]
+
+ensemble:
+  minimum_gain: 1
+  bootstrap_alpha: 0.05
+
+cost:
+  # Phase 2.0: 검증 범위가 기록된 단가 참조 (ml/adapters/cost_catalog.json 참조)
+  # 아래는 D유형 포트홀 긴급보수 기준 기본값.
+  # 사용자가 보수 유형별로 override 가능.
+  repave_cost_per_m2_won: 45000  # 과거 호환 예시 입력. 실제 대구 개별 지급 단가 미확인
+  damage_claim_avg_won: 1990000  # 전국 영조물 평균 (계산값, S-03)
+  damage_claim_probability: null  # 사용자 입력 — 근거 없이 기본값 넣지 않음
+  cost_catalog_path: ml/adapters/cost_catalog.json
+
+baselines:
+  - receipt_order
+  - count_order
+  - risk_order

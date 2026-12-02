@@ -1,0 +1,95 @@
+{% extends 'report_base.html' %}
+{% block content %}
+{% set s = data.summary %}
+{% set counts = s.complaint_summary %}
+{% set overview = s.complaint_overview %}
+{% set benefits = s.benefit_summary %}
+<section><h2>전체 미처리 현황과 예산</h2>
+<table>
+<tr><th scope="row">상태</th><td>{{ s.status|status }}</td></tr>
+<tr><th scope="row">전체 미처리 시설</th><td>{{ overview.get('facility_count')|qty('곳') }}</td></tr>
+<tr><th scope="row">전체 미처리 민원</th><td>{{ overview.get('unresolved_complaint_count')|qty }}</td></tr>
+<tr><th scope="row">투입 예산</th><td>{{ s.budget_input_won|won }}</td></tr>
+<tr><th scope="row">집행액</th><td>{{ s.budget_spent_won|won }}</td></tr>
+<tr><th scope="row">잔액</th><td>{{ s.budget_remaining_won|won }}</td></tr>
+<tr><th scope="row">선택 후보</th><td>{{ s.selected_count|qty }}</td></tr>
+<tr><th scope="row">선택 시설의 고유 미처리 민원</th><td>{{ counts.get('selected_unresolved_complaint_count')|qty }}</td></tr>
+<tr><th scope="row">선택 시설의 상태 미확인 민원</th><td>{{ counts.get('selected_unknown_complaint_count')|qty }}</td></tr>
+<tr><th scope="row">보류 후보</th><td>{{ s.held_count|qty }}</td></tr>
+</table>
+{% if data.scenario_mode %}<p class="warning">비용 모드 {{ data.scenario_mode|basis }}{% if data.scenario_mode in ('official_estimated', 'estimated') %} · 적용 단가와 범위를 확인하십시오.{% elif data.scenario_mode == 'input' %} · 입력 단가와 적용 근거를 확인하십시오.{% endif %}</p>{% endif %}
+{% if data.selection_objective == 'risk_priority' %}<p>선정 기준은 상대 위험 우선순위 점수입니다. 금전 편익과 별도로 표시합니다.</p>{% endif %}
+{% if benefits.get('benefit_incomplete_reason') %}<p>{{ benefits.get('benefit_incomplete_reason') }}</p>{% endif %}
+</section>
+<section><h2>추천 보수 대상과 선정 근거</h2>
+{% if data.selected %}<div class="table-wrap"><table>
+<tr><th scope="col">순위</th><th scope="col">시설</th><th scope="col">처방</th><th scope="col">사업비</th><th scope="col">금전 편익</th><th scope="col">B/C</th><th scope="col">가중 점수</th><th scope="col">선정 근거와 출처</th></tr>
+{% for row in data.selected %}
+<tr>
+<td>{{ row.get('rank')|shown }}</td><td>{{ row.get('candidate_id')|shown }} · {{ row.get('candidate_name')|shown }}</td>
+<td>{{ row.get('treatment_name')|shown }}</td>
+<td>{{ row.get('cost_won')|won }}{% for tag in row.get('basis_tags') or [] %}<br>{{ tag|basis }}{% endfor %}{% if row.get('cost_estimation_method') %}<br>{{ cost_provenance(row.get('cost_estimation_method'), row.get('cost_repair_work_count'), row.get('cost_note')) }}{% endif %}</td>
+<td>{{ row.get('benefit_won')|won }}</td><td>{{ row.get('bc_ratio')|shown }}</td><td>{{ row.get('risk_priority_points',row.get('weighted_score'))|shown }}</td>
+<td>{% if row.get('must_include') is sameas true %}필수 조건 충족{% elif data.selection_objective == 'risk_priority' %}예산·제약 내 위험 우선순위{% else %}예산·제약 내 편익 기준{% endif %}{% if row.get('selection_reason') %} · {{ row.get('selection_reason') }}{% endif %}
+{% set period = row.get('period_assumption') or {} %}
+{% if period %}<br>적용 기간 {{ period.get('years')|qty('년') }} · {{ period.get('basis_note')|shown }}{% endif %}
+<br>{{ row.get('score_method')|method }} · {{ refs(row.get('source_ids')) }}{{ notes(row.get('warnings')) }}</td>
+</tr>
+{% endfor %}</table></div>{% else %}<p>저장된 추천 시설 없음</p>{% endif %}
+</section>
+<section><h2>미선정·보류 및 필수 후보 확인</h2>
+{% if data.held or data.unresolved_must_include %}<details open><summary>사유 확인</summary><table>
+<tr><th scope="col">시설</th><th scope="col">사유</th><th scope="col">상세</th></tr>
+{% for row in data.unresolved_must_include %}<tr><td>{{ row.get('candidate_id')|shown }}</td><td>필수 · {{ row.get('reason')|hold }}</td><td>{{ row.get('detail')|shown }}</td></tr>{% endfor %}
+{% for row in data.held %}<tr><td>{{ row.get('candidate_id')|shown }}</td><td>{{ row.get('reason')|hold }}</td><td>{{ row.get('detail')|shown }}</td></tr>{% endfor %}
+</table></details>{% else %}<p>저장된 미선정 사유 없음</p>{% endif %}
+</section>
+{% if 'comparison' in data %}<section><h2>기존 방식 비교</h2>
+{% if data.comparison.note %}<p class="note">{{ data.comparison.note }}</p>{% endif %}
+{% set rows = [('CityFlow', data.comparison.cityflow)] + (data.comparison.baselines.items()|list) %}
+<div class="table-wrap"><table>
+<tr><th scope="col">방식</th><th scope="col">선택 시설</th><th scope="col">총비용</th><th scope="col">확인된 편익 합계</th><th scope="col">CityFlow 중복</th><th scope="col">미처리 민원</th><th scope="col">위험 우선순위 점수</th></tr>
+{% for name,row in rows %}{% if row %}
+{% set count = row.get('complaint_summary') or {} %}
+<tr><td>{{ row.get('sort_criterion',name) }}</td><td>{{ row.get('count')|shown }}</td><td>{{ row.get('total_cost_won')|won }}</td><td>{{ row.get('total_benefit_won')|won }}</td><td>{% if name == 'CityFlow' %}-{% else %}{{ row.get('overlap_with_cityflow')|qty }}{% endif %}</td><td>{{ count.get('selected_unresolved_complaint_count')|qty }}</td><td>{{ row.get('selected_risk_priority_points')|shown }}</td></tr>
+{% if row.get('benefit_incomplete_reason') or row.get('warnings') %}<tr><td colspan="7">{{ row.get('benefit_incomplete_reason') or '' }}{{ notes(row.get('warnings')) }}</td></tr>{% endif %}
+{% endif %}{% endfor %}
+</table></div>
+{{ notes(data.comparison.warnings) }}
+</section>{% endif %}
+{% if data.cost_scenarios.get('scenarios') %}<section><h2>근거별 비용 시나리오</h2>
+{% for name,row in data.cost_scenarios.get('scenarios').items() %}
+{% set a = row.get('applicability') or {} %}
+<p>{{ row.get('basis')|basis }} · 비용 확인 {{ a.get('cost_known_count')|qty }} · 비용 미확인 {{ a.get('cost_unknown_count')|qty }}{% if row.get('simulation') %} · 시연용{% endif %}</p>
+{% if row.get('description') %}<p class="note">{{ row.get('description') }}</p>{% endif %}
+{% set assumptions = row.get('assumptions') or {} %}
+{% if assumptions.get('repave_cost_per_m2_won') is not none %}<p>비교 단가 {{ assumptions.get('repave_cost_per_m2_won')|won }}/㎡{% if assumptions.get('unit_cost_source_ids') %} · 근거 {{ refs(assumptions.get('unit_cost_source_ids')) }}{% endif %}</p>{% endif %}
+{% if assumptions.get('area_proxy_m2_per_completed_record') is not none %}<p>완료 기록당 대리 면적 {{ assumptions.get('area_proxy_m2_per_completed_record')|qty('㎡') }} · 완료일 상한 {{ assumptions.get('area_proxy_completion_cutoff')|shown }}</p>{% endif %}
+{% if assumptions.get('per_repair_cost_won') is not none %}<p>담당자 입력 작업 단가 {{ assumptions.get('per_repair_cost_won')|won }}/건</p>{% endif %}
+{% if assumptions.get('source_id') %}<p>근거 {{ refs([assumptions.get('source_id')]) }}{% if assumptions.get('scope_exclusions') %} · {{ assumptions.get('scope_exclusions') }}{% endif %}</p>{% endif %}
+{% if row.get('budgets') %}<div class="table-wrap"><table>
+<tr><th>예산</th><th>방식</th><th>시설</th><th>미처리 민원</th><th>위험 점수</th><th>고위험 처리율</th><th>예산 사용률</th>{% if data.selection_objective == 'monetary_benefit' %}<th>추정 금전 편익</th>{% endif %}</tr>
+{% for budget in row.get('budgets') %}
+{% for method, plan in (budget.get('plans') or {}).items() %}<tr><td>{{ budget.get('budget_won')|won }}</td><td>{{ {'cityflow':'CityFlow','receipt_order':'접수순','count_order':'발생 건수순','risk_order':'위험도순'}.get(method,method) }}</td><td>{{ plan.get('selected_facilities')|qty('곳') }}</td><td>{{ plan.get('selected_unresolved_complaints')|qty }}</td><td>{{ plan.get('selected_risk_priority_points')|shown }}</td><td>{{ plan.get('high_risk_coverage')|percent }}</td><td>{{ plan.get('budget_utilization')|percent }}</td>{% if data.selection_objective == 'monetary_benefit' %}<td>{{ plan.get('monetary_benefit_won')|won }}</td>{% endif %}</tr>
+{% else %}<tr><td>{{ budget.get('budget_won')|won }}</td><td colspan="{{ 7 if data.selection_objective == 'monetary_benefit' else 6 }}">{{ budget.get('status')|status }}</td></tr>{% endfor %}
+{% endfor %}</table></div>{% endif %}
+{% endfor %}
+</section>{% endif %}
+<section><h2>추정값과 가정</h2>
+{% if data.weights %}<p>정책 가중치 · 안전 {{ data.weights.get('safety')|shown }} · 도로 {{ data.weights.get('road')|shown }} · 형평 {{ data.weights.get('equity')|shown }}</p>{% endif %}
+{% if data.grant_review %}<p>보조금 검토 가정 · 적용률 {{ data.grant_review.get('subsidy_rate')|shown }}{% if data.grant_review.get('subsidy_rate') is not none %} · 가정 시나리오 {{ data.grant_review.get('scenario_amount_won')|won }}{% else %} · 보조율 입력 필요{% endif %}</p>{% endif %}
+<p>분석 기간 {{ data.assumptions.get('analysis_years')|qty('년') }} · 할인율 {{ data.assumptions.get('discount_rate')|shown }} · 가격 기준연도 {{ data.assumptions.get('price_base_year')|shown }}</p>
+{% if data.cost_parameters %}<p>보수 단가 {{ data.cost_parameters.get('repave_cost_per_m2_won')|won }} (㎡당) · 건당 정액 {{ data.cost_parameters.get('per_repair_cost_won')|won }} · 출처 {{ refs(data.cost_parameters.get('unit_cost_source_ids')) }}</p>{% endif %}
+{% if data.assumptions.get('recurrence_reduction_rate') is not none %}<p>재발 감소율 가정 {{ data.assumptions.get('recurrence_reduction_rate')|percent }}{% if data.assumptions.get('recurrence_cost_per_repair_won') is not none %} · 별도 재보수 단가 {{ data.assumptions.get('recurrence_cost_per_repair_won')|won }}/건. 관측 재발 건수가 매년 반복된다는 가정으로 절감액의 현재가치를 계산했습니다.{% endif %}</p>{% endif %}
+{% if data.solver %}<p>해법 {{ data.solver.get('name')|shown }} · 판정 {{ s.status|status }}</p>{% endif %}
+{% if data.sensitivity %}<h3>민감도</h3><table>
+<tr><th>시나리오</th><th>상태</th><th>선택 시설</th><th>집행액</th></tr>
+{% for key in ['cost_sensitivity','weight_sensitivity','budget_sensitivity','risk_weight_sensitivity'] %}
+{% for row in data.sensitivity.get(key) or [] %}<tr><td>{{ (row.get('label') or row.get('name') or row.get('budget_won'))|shown }}</td><td>{{ row.get('status')|status }}</td><td>{{ row.get('selected_count')|qty('곳') }}</td><td>{{ row.get('spent_won')|won }}</td></tr>{% endfor %}
+{% endfor %}</table>{% endif %}
+</section>
+<section><h2>담당자 최종 확인 사항</h2>
+<ul><li>오늘의 미처리 상태와 중복 보수 여부</li><li>실제 집행 가능 예산과 확정된 필수 조치</li><li>미확인 공법·면적·견적과 가상 비용이 포함된 시나리오</li></ul>
+</section>
+{{ verification(data.validation_snapshot) }}
+{% endblock %}

@@ -1,0 +1,84 @@
+{
+  "_comment": "BE1 연동 테스트용 샘플 입력. assess_risk → estimate_cost → optimize_budget → compare_baselines → generate_report 순서로 호출한다.",
+
+  "assess_risk_input": {
+    "clusters": [
+      {
+        "id": "D-20250630-0001",
+        "record_count": 8,
+        "recur_count": 3,
+        "early_recur_count": 1,
+        "repair_area_m2": 12.5,
+        "lat": 35.8712,
+        "lon": 128.6012,
+        "earliest_receipt_date": "2025-01-15",
+        "last_completion_date": "2025-05-20",
+        "crew_cutting_ratio": 0.25,
+        "nearby_cluster_count": 2,
+        "lane_count": 4,
+        "direction": "양방향"
+      },
+      {
+        "id": "D-20250630-0002",
+        "record_count": 3,
+        "recur_count": 1,
+        "early_recur_count": 0,
+        "repair_area_m2": 4.2,
+        "lat": 35.8653,
+        "lon": 128.5934,
+        "earliest_receipt_date": "2025-03-02",
+        "last_completion_date": "2025-06-10",
+        "crew_cutting_ratio": 0.0,
+        "nearby_cluster_count": 0,
+        "lane_count": 2,
+        "direction": "일방통행"
+      },
+      {
+        "id": "D-20250630-0003",
+        "record_count": 15,
+        "recur_count": 6,
+        "early_recur_count": 4,
+        "repair_area_m2": 28.0,
+        "lat": 35.8801,
+        "lon": 128.6250,
+        "earliest_receipt_date": "2025-01-02",
+        "last_completion_date": "2025-06-28",
+        "crew_cutting_ratio": 0.6,
+        "nearby_cluster_count": 5,
+        "lane_count": 6,
+        "direction": "양방향"
+      }
+    ],
+    "model_path": null,
+    "prediction_date": "2025-06-30"
+  },
+
+  "estimate_cost_input": {
+    "repave_cost_per_m2_won": 45000,
+    "per_repair_cost_won": null,
+    "damage_claim_probability": 0.02,
+    "damage_claim_avg_won": 1990000
+  },
+
+  "optimize_budget_input": {
+    "budget_won": 50000000,
+    "weights": {"safety": 0.3, "road": 0.7, "equity": 0.1},
+    "must_include": [],
+    "exclude": [],
+    "assumptions": {
+      "analysis_years": 5,
+      "discount_rate": 0.045,
+      "price_base_year": 2025
+    }
+  },
+
+  "compare_baselines_input": {
+    "baselines": ["receipt_order", "count_order", "risk_order"]
+  },
+
+  "generate_report_input": {
+    "kind": "budget_summary",
+    "format": "dict",
+    "template_mode": true
+  }
+}

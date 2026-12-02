@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "reference_id": "DAEGU_POTHOLE_COMPLETED_AREA_2025_V1",
+  "unit": "m2_per_pothole_ledger_record",
+  "unit_basis": "PROJECT_ASSUMED_M2",
+  "observation_basis": "ACTUAL",
+  "scenario_proxy_basis": "ESTIMATED",
+  "completion_cutoff_inclusive": "2025-12-31",
+  "public_catalog_registered_on": "2026-08-31",
+  "public_catalog_modified_on": "2026-09-21",
+  "independently_verified_on": "2026-11-29",
+  "source": {
+    "publisher": "대구공공시설관리공단",
+    "public_dataset_url": "https://www.data.go.kr/data/15162652/fileData.do",
+    "team_backend_commit": "76d929d3712e5482799ad8b840452ca04df616da",
+    "team_integration_commit": "52af94fc41139f22d465714246d0c5f6934c28e8",
+    "cleaned_data_version": "potholes-2025-v1",
+    "phase_4_2_complaints_sha256": "df4d990fe9398e8597b92b67b6115b2ddc880b839d1d9e13b2b9e7eed3c2e068"
+  },
+  "sample_filter": "Actual completed ledger records with finite positive observed area and received date <= completed date <= completion cutoff, equal on the six relevant fields in both versions",
+  "quantile_method": "linear_interpolation_inclusive",
+  "common_sample": {
+    "original_record_count": 7601,
+    "exact_duplicates_removed": 7,
+    "matched_cleaned_record_count": 7594,
+    "completed_record_count": 7244,
+    "completed_missing_area_count": 57,
+    "sample_count": 7187,
+    "min_m2": 0.01,
+    "mean_m2": 1.64055656,
+    "p25_m2": 0.06,
+    "p50_m2": 0.12,
+    "p75_m2": 0.30,
+    "p90_m2": 1.0,
+    "p95_m2": 8.07,
+    "p99_m2": 30.0,
+    "max_m2": 480.0,
+    "above_50_m2_count": 22,
+    "above_100_m2_count": 14
+  },
+  "proxy_area_m2_per_completed_record": {
+    "p25": 0.06,
+    "p50": 0.12,
+    "p90": 1.0
+  },
+  "applicability": {
+    "scenario_only": true,
+    "verified_repair_event_identity": false,
+    "crew_inference_allowed": false,
+    "prospective_backtest_allowed_before_data_availability": false
+  }
+}

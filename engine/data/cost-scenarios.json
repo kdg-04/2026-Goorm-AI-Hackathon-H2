@@ -1,0 +1,1416 @@
+{
+  "cohort": {
+    "candidate_count": 289,
+    "partial_count": 188,
+    "unresolved_complaint_count": 350,
+    "remaining_area_known_count": 1,
+    "status_unknown_candidate_count": 0,
+    "prediction_date": "2025-12-31",
+    "risk_method": "model",
+    "completed_candidate_count": 2915,
+    "high_risk_facilities": 224
+  },
+  "objective": {
+    "kind": "monetary_benefit",
+    "unit": "scenario_npv_won",
+    "monetary_benefit_claimed": false,
+    "scenario_assumptions": {
+      "recurrence_reduction_rate": 0.1,
+      "recurrence_cost_per_repair_won": 6600
+    }
+  },
+  "area_reference": {
+    "reference_id": "DAEGU_POTHOLE_COMPLETED_AREA_2025_V1",
+    "sample_count": 7187,
+    "completion_cutoff_inclusive": "2025-12-31",
+    "public_catalog_registered_on": "2026-08-31",
+    "public_catalog_modified_on": "2026-09-21",
+    "unit_basis": "PROJECT_ASSUMED_M2",
+    "retrospective_scenario_only": true,
+    "usage": "기준일 스냅샷에 적용한 사후 비교용 가정"
+  },
+  "scenarios": {
+    "unknown": {
+      "basis": "UNKNOWN",
+      "simulation": false,
+      "description": "단가와 보수 작업 범위 미확인",
+      "assumptions": {},
+      "applicability": {
+        "cost_known_count": 0,
+        "cost_unknown_count": 289,
+        "cost_zero_count": 0,
+        "cost_positive_count": 0,
+        "reason_counts": {
+          "missing_rate_or_scope": 289
+        },
+        "source_ids": [],
+        "cost_basis_counts": {
+          "unknown": 289
+        },
+        "cost_known_total_won": null,
+        "cost_known_min_won": null,
+        "cost_known_max_won": null
+      },
+      "budgets": [
+        {
+          "budget_won": 1000000,
+          "status": "no_candidates",
+          "eligible_candidate_count": 0,
+          "ineligible_reason_counts": {
+            "input_needed": 289
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 1000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 1000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 1000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 1000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 5000000,
+          "status": "no_candidates",
+          "eligible_candidate_count": 0,
+          "ineligible_reason_counts": {
+            "input_needed": 289
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 5000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 5000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 5000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 5000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 20000000,
+          "status": "no_candidates",
+          "eligible_candidate_count": 0,
+          "ineligible_reason_counts": {
+            "input_needed": 289
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 20000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 20000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 20000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 0,
+              "selected_unresolved_complaints": 0,
+              "selected_high_risk_facilities": 0,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.0,
+              "spent_won": 0,
+              "remaining_won": 20000000,
+              "budget_utilization": 0.0,
+              "selected_risk_priority_points": 0.0,
+              "monetary_benefit_won": null,
+              "benefit_known_count": 0,
+              "benefit_unknown_count": 0
+            }
+          }
+        }
+      ]
+    },
+    "legacy_measured_area": {
+      "basis": "ESTIMATED",
+      "simulation": true,
+      "description": "기록된 전체 미처리 면적에만 비교 단가 적용",
+      "assumptions": {
+        "repave_cost_per_m2_won": 55000,
+        "repave_rate_basis": "estimated",
+        "unit_cost_source_ids": [
+          "COST-02"
+        ]
+      },
+      "applicability": {
+        "cost_known_count": 1,
+        "cost_unknown_count": 288,
+        "cost_zero_count": 0,
+        "cost_positive_count": 1,
+        "reason_counts": {
+          "measured_area_rate": 1,
+          "missing_rate_or_scope": 288
+        },
+        "source_ids": [
+          "COST-02"
+        ],
+        "cost_basis_counts": {
+          "estimated": 1,
+          "unknown": 288
+        },
+        "cost_known_total_won": 1100,
+        "cost_known_min_won": 1100,
+        "cost_known_max_won": 1100
+      },
+      "budgets": [
+        {
+          "budget_won": 1000000,
+          "status": "optimal",
+          "eligible_candidate_count": 1,
+          "ineligible_reason_counts": {
+            "input_needed": 288
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 998900,
+              "budget_utilization": 0.0011,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 998900,
+              "budget_utilization": 0.0011,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 998900,
+              "budget_utilization": 0.0011,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 998900,
+              "budget_utilization": 0.0011,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 5000000,
+          "status": "optimal",
+          "eligible_candidate_count": 1,
+          "ineligible_reason_counts": {
+            "input_needed": 288
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 4998900,
+              "budget_utilization": 0.00022,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 4998900,
+              "budget_utilization": 0.00022,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 4998900,
+              "budget_utilization": 0.00022,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 4998900,
+              "budget_utilization": 0.00022,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 20000000,
+          "status": "optimal",
+          "eligible_candidate_count": 1,
+          "ineligible_reason_counts": {
+            "input_needed": 288
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 19998900,
+              "budget_utilization": 5.5e-05,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 19998900,
+              "budget_utilization": 5.5e-05,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 19998900,
+              "budget_utilization": 5.5e-05,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 1,
+              "selected_unresolved_complaints": 1,
+              "selected_high_risk_facilities": 1,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.004464,
+              "spent_won": 1100,
+              "remaining_won": 19998900,
+              "budget_utilization": 5.5e-05,
+              "selected_risk_priority_points": 0.8223,
+              "monetary_benefit_won": 5795,
+              "benefit_known_count": 1,
+              "benefit_unknown_count": 0
+            }
+          }
+        }
+      ]
+    },
+    "completed_record_area_p25": {
+      "basis": "ESTIMATED",
+      "simulation": true,
+      "description": "완료 기록 면적 대푯값을 시설당 1건으로 적용. 누락된 전체 면적은 알려진 미처리 면적 소계 이상으로 가정.",
+      "assumptions": {
+        "repave_cost_per_m2_won": 55000,
+        "repave_rate_basis": "estimated",
+        "unit_cost_source_ids": [
+          "COST-02"
+        ],
+        "area_proxy_m2_per_completed_record": 0.06,
+        "area_proxy_completion_cutoff": "2025-12-31"
+      },
+      "applicability": {
+        "cost_known_count": 289,
+        "cost_unknown_count": 0,
+        "cost_zero_count": 0,
+        "cost_positive_count": 289,
+        "reason_counts": {
+          "completed_record_area_proxy": 288,
+          "measured_area_rate": 1
+        },
+        "source_ids": [
+          "COST-02",
+          "DAEGU_POTHOLE_COMPLETED_AREA_2025_V1"
+        ],
+        "cost_basis_counts": {
+          "estimated": 289
+        },
+        "cost_known_total_won": 958100,
+        "cost_known_min_won": 1100,
+        "cost_known_max_won": 9900
+      },
+      "budgets": [
+        {
+          "budget_won": 1000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 454400,
+              "budget_utilization": 0.5456,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 454400,
+              "budget_utilization": 0.5456,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 454400,
+              "budget_utilization": 0.5456,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 454400,
+              "budget_utilization": 0.5456,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 5000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 4454400,
+              "budget_utilization": 0.10912,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 4454400,
+              "budget_utilization": 0.10912,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 4454400,
+              "budget_utilization": 0.10912,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 4454400,
+              "budget_utilization": 0.10912,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 20000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 19454400,
+              "budget_utilization": 0.02728,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 19454400,
+              "budget_utilization": 0.02728,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 19454400,
+              "budget_utilization": 0.02728,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 545600,
+              "remaining_won": 19454400,
+              "budget_utilization": 0.02728,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            }
+          }
+        }
+      ]
+    },
+    "completed_record_area_p50": {
+      "basis": "ESTIMATED",
+      "simulation": true,
+      "description": "완료 기록 면적 대푯값을 시설당 1건으로 적용. 누락된 전체 면적은 알려진 미처리 면적 소계 이상으로 가정.",
+      "assumptions": {
+        "repave_cost_per_m2_won": 55000,
+        "repave_rate_basis": "estimated",
+        "unit_cost_source_ids": [
+          "COST-02"
+        ],
+        "area_proxy_m2_per_completed_record": 0.12,
+        "area_proxy_completion_cutoff": "2025-12-31"
+      },
+      "applicability": {
+        "cost_known_count": 289,
+        "cost_unknown_count": 0,
+        "cost_zero_count": 0,
+        "cost_positive_count": 289,
+        "reason_counts": {
+          "completed_record_area_proxy": 288,
+          "measured_area_rate": 1
+        },
+        "source_ids": [
+          "COST-02",
+          "DAEGU_POTHOLE_COMPLETED_AREA_2025_V1"
+        ],
+        "cost_basis_counts": {
+          "estimated": 289
+        },
+        "cost_known_total_won": 1905200,
+        "cost_known_min_won": 1100,
+        "cost_known_max_won": 9900
+      },
+      "budgets": [
+        {
+          "budget_won": 1000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 151,
+              "selected_unresolved_complaints": 203,
+              "selected_high_risk_facilities": 134,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.598214,
+              "spent_won": 994400,
+              "remaining_won": 5600,
+              "budget_utilization": 0.9944,
+              "selected_risk_priority_points": 131.5199,
+              "monetary_benefit_won": 3059639,
+              "benefit_known_count": 151,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 151,
+              "selected_unresolved_complaints": 203,
+              "selected_high_risk_facilities": 131,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.584821,
+              "spent_won": 994400,
+              "remaining_won": 5600,
+              "budget_utilization": 0.9944,
+              "selected_risk_priority_points": 130.0439,
+              "monetary_benefit_won": 2920562,
+              "benefit_known_count": 151,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 151,
+              "selected_unresolved_complaints": 203,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 994400,
+              "remaining_won": 5600,
+              "budget_utilization": 0.9944,
+              "selected_risk_priority_points": 132.2401,
+              "monetary_benefit_won": 3059639,
+              "benefit_known_count": 151,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 151,
+              "selected_unresolved_complaints": 202,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 994400,
+              "remaining_won": 5600,
+              "budget_utilization": 0.9944,
+              "selected_risk_priority_points": 134.6914,
+              "monetary_benefit_won": 3056741,
+              "benefit_known_count": 151,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 5000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1080200,
+              "remaining_won": 3919800,
+              "budget_utilization": 0.21604,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1080200,
+              "remaining_won": 3919800,
+              "budget_utilization": 0.21604,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1080200,
+              "remaining_won": 3919800,
+              "budget_utilization": 0.21604,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1080200,
+              "remaining_won": 3919800,
+              "budget_utilization": 0.21604,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 20000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1080200,
+              "remaining_won": 18919800,
+              "budget_utilization": 0.05401,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1080200,
+              "remaining_won": 18919800,
+              "budget_utilization": 0.05401,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1080200,
+              "remaining_won": 18919800,
+              "budget_utilization": 0.05401,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1080200,
+              "remaining_won": 18919800,
+              "budget_utilization": 0.05401,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            }
+          }
+        }
+      ]
+    },
+    "completed_record_area_p90": {
+      "basis": "ESTIMATED",
+      "simulation": true,
+      "description": "완료 기록 면적 대푯값을 시설당 1건으로 적용. 누락된 전체 면적은 알려진 미처리 면적 소계 이상으로 가정.",
+      "assumptions": {
+        "repave_cost_per_m2_won": 55000,
+        "repave_rate_basis": "estimated",
+        "unit_cost_source_ids": [
+          "COST-02"
+        ],
+        "area_proxy_m2_per_completed_record": 1.0,
+        "area_proxy_completion_cutoff": "2025-12-31"
+      },
+      "applicability": {
+        "cost_known_count": 289,
+        "cost_unknown_count": 0,
+        "cost_zero_count": 0,
+        "cost_positive_count": 289,
+        "reason_counts": {
+          "completed_record_area_proxy": 288,
+          "measured_area_rate": 1
+        },
+        "source_ids": [
+          "COST-02",
+          "DAEGU_POTHOLE_COMPLETED_AREA_2025_V1"
+        ],
+        "cost_basis_counts": {
+          "estimated": 289
+        },
+        "cost_known_total_won": 15841100,
+        "cost_known_min_won": 1100,
+        "cost_known_max_won": 55000
+      },
+      "budgets": [
+        {
+          "budget_won": 1000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 19,
+              "selected_unresolved_complaints": 52,
+              "selected_high_risk_facilities": 19,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.084821,
+              "spent_won": 991100,
+              "remaining_won": 8900,
+              "budget_utilization": 0.9911,
+              "selected_risk_priority_points": 18.8223,
+              "monetary_benefit_won": 1295131,
+              "benefit_known_count": 19,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 19,
+              "selected_unresolved_complaints": 31,
+              "selected_high_risk_facilities": 18,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.080357,
+              "spent_won": 991100,
+              "remaining_won": 8900,
+              "budget_utilization": 0.9911,
+              "selected_risk_priority_points": 17.0154,
+              "monetary_benefit_won": 367969,
+              "benefit_known_count": 19,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 19,
+              "selected_unresolved_complaints": 52,
+              "selected_high_risk_facilities": 19,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.084821,
+              "spent_won": 991100,
+              "remaining_won": 8900,
+              "budget_utilization": 0.9911,
+              "selected_risk_priority_points": 18.8223,
+              "monetary_benefit_won": 1295131,
+              "benefit_known_count": 19,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 19,
+              "selected_unresolved_complaints": 37,
+              "selected_high_risk_facilities": 19,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.084821,
+              "spent_won": 991100,
+              "remaining_won": 8900,
+              "budget_utilization": 0.9911,
+              "selected_risk_priority_points": 18.8223,
+              "monetary_benefit_won": 1098109,
+              "benefit_known_count": 19,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 5000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 91,
+              "selected_unresolved_complaints": 142,
+              "selected_high_risk_facilities": 91,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.40625,
+              "spent_won": 4951100,
+              "remaining_won": 48900,
+              "budget_utilization": 0.99022,
+              "selected_risk_priority_points": 89.9419,
+              "monetary_benefit_won": 2706161,
+              "benefit_known_count": 91,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 91,
+              "selected_unresolved_complaints": 135,
+              "selected_high_risk_facilities": 80,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.357143,
+              "spent_won": 4951100,
+              "remaining_won": 48900,
+              "budget_utilization": 0.99022,
+              "selected_risk_priority_points": 79.6884,
+              "monetary_benefit_won": 1952835,
+              "benefit_known_count": 91,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 91,
+              "selected_unresolved_complaints": 141,
+              "selected_high_risk_facilities": 91,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.40625,
+              "spent_won": 4951100,
+              "remaining_won": 48900,
+              "budget_utilization": 0.99022,
+              "selected_risk_priority_points": 90.1329,
+              "monetary_benefit_won": 2694571,
+              "benefit_known_count": 91,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 91,
+              "selected_unresolved_complaints": 141,
+              "selected_high_risk_facilities": 91,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.40625,
+              "spent_won": 4951100,
+              "remaining_won": 48900,
+              "budget_utilization": 0.99022,
+              "selected_risk_priority_points": 90.2493,
+              "monetary_benefit_won": 2706161,
+              "benefit_known_count": 91,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 20000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 8966100,
+              "remaining_won": 11033900,
+              "budget_utilization": 0.448305,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 8966100,
+              "remaining_won": 11033900,
+              "budget_utilization": 0.448305,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 8966100,
+              "remaining_won": 11033900,
+              "budget_utilization": 0.448305,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 8966100,
+              "remaining_won": 11033900,
+              "budget_utilization": 0.448305,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            }
+          }
+        }
+      ]
+    },
+    "flat_repair_assumption": {
+      "basis": "INPUT",
+      "simulation": true,
+      "description": "담당자 입력 시나리오. 전체 미처리 면적에 단가 적용, 미확인 면적은 시설당 보수 작업 1회 가정.",
+      "assumptions": {
+        "repave_cost_per_m2_won": 55000,
+        "per_repair_cost_won": 6600
+      },
+      "applicability": {
+        "cost_known_count": 289,
+        "cost_unknown_count": 0,
+        "cost_zero_count": 0,
+        "cost_positive_count": 289,
+        "reason_counts": {
+          "flat_repair_assumption": 288,
+          "measured_area_rate": 1
+        },
+        "source_ids": [],
+        "cost_basis_counts": {
+          "input": 289
+        },
+        "cost_known_total_won": 1901900,
+        "cost_known_min_won": 1100,
+        "cost_known_max_won": 6600
+      },
+      "budgets": [
+        {
+          "budget_won": 1000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 152,
+              "selected_unresolved_complaints": 204,
+              "selected_high_risk_facilities": 134,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.598214,
+              "spent_won": 997700,
+              "remaining_won": 2300,
+              "budget_utilization": 0.9977,
+              "selected_risk_priority_points": 131.8903,
+              "monetary_benefit_won": 3062536,
+              "benefit_known_count": 152,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 152,
+              "selected_unresolved_complaints": 204,
+              "selected_high_risk_facilities": 131,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.584821,
+              "spent_won": 997700,
+              "remaining_won": 2300,
+              "budget_utilization": 0.9977,
+              "selected_risk_priority_points": 130.2534,
+              "monetary_benefit_won": 2923459,
+              "benefit_known_count": 152,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 152,
+              "selected_unresolved_complaints": 204,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 997700,
+              "remaining_won": 2300,
+              "budget_utilization": 0.9977,
+              "selected_risk_priority_points": 132.6835,
+              "monetary_benefit_won": 3062536,
+              "benefit_known_count": 152,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 152,
+              "selected_unresolved_complaints": 203,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 997700,
+              "remaining_won": 2300,
+              "budget_utilization": 0.9977,
+              "selected_risk_priority_points": 135.067,
+              "monetary_benefit_won": 3059638,
+              "benefit_known_count": 152,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 5000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1076900,
+              "remaining_won": 3923100,
+              "budget_utilization": 0.21538,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1076900,
+              "remaining_won": 3923100,
+              "budget_utilization": 0.21538,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1076900,
+              "remaining_won": 3923100,
+              "budget_utilization": 0.21538,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1076900,
+              "remaining_won": 3923100,
+              "budget_utilization": 0.21538,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            }
+          }
+        },
+        {
+          "budget_won": 20000000,
+          "status": "optimal",
+          "eligible_candidate_count": 164,
+          "ineligible_reason_counts": {
+            "benefit_unknown": 125
+          },
+          "plans": {
+            "cityflow": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1076900,
+              "remaining_won": 18923100,
+              "budget_utilization": 0.053845,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "receipt_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1076900,
+              "remaining_won": 18923100,
+              "budget_utilization": 0.053845,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "count_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1076900,
+              "remaining_won": 18923100,
+              "budget_utilization": 0.053845,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            },
+            "risk_order": {
+              "selected_facilities": 164,
+              "selected_unresolved_complaints": 216,
+              "selected_high_risk_facilities": 137,
+              "high_risk_facilities_in_cohort": 224,
+              "high_risk_coverage": 0.611607,
+              "spent_won": 1076900,
+              "remaining_won": 18923100,
+              "budget_utilization": 0.053845,
+              "selected_risk_priority_points": 137.7373,
+              "monetary_benefit_won": 3097300,
+              "benefit_known_count": 164,
+              "benefit_unknown_count": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

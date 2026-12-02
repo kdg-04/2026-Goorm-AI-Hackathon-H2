@@ -1,0 +1,22 @@
+{
+  "data_version": "potholes-2025-v1",
+  "generated_at": "2026-11-28T13:55:55.428011+00:00",
+  "source": {
+    "name": "대구 포트홀 발생 정보 2025",
+    "url": "https://www.data.go.kr/data/15162652/fileData.do",
+    "data_number": "15162652"
+  },
+  "rows_original": 7601,
+  "rows_cleaned": 7594,
+  "removed": {
+    "duplicate": 7
+  },
+  "transformed": {
+    "real_name_to_anonymous": 8
+  },
+  "period": {
+    "first_received": "2025-01-02",
+    "last_received": "2025-12-31"
+  },
+  "script": "data/scripts/clean_potholes.py"
+}

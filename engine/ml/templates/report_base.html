@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ data.title }}</title>
+<style>
+:root { color-scheme: light; color: #192832; background: #f3f6f8; font: 16px/1.55 system-ui, sans-serif }
+main { max-width: 1120px; margin: auto; padding: 32px; background: white }
+header { border-top: 4px solid #174764; padding: 12px 0 }
+h1,h2,h3 { line-height: 1.3 } h1 { font-size: 1.85rem; margin: .45em 0 }
+h2 { border-bottom: 1px solid #ccd6dd; padding-bottom: .35rem; margin-top: 1.8rem }
+table { width: 100%; border-collapse: collapse; margin: .6rem 0 1rem; text-align: left }
+th,td { border: 1px solid #d1dbe2; padding: .45rem .6rem; vertical-align: top }
+th { background: #edf3f6 } a { color: #164b70 } dt { font-weight: 650 }
+dd { overflow-wrap: anywhere } .table-wrap { overflow-x: auto }
+.note { color: #445b68 } .warning { border-left: 3px solid #a95b22; padding-left: 1rem }
+@media(max-width:600px) { main { padding: 16px } }
+@media print { :root, main { background: white } main { padding: 0 } .table-wrap { overflow: visible } tr { break-inside: avoid } h2 { break-after: avoid } }
+</style>
+</head>
+<body><main>
+{% macro refs(ids) -%}
+{%- for id in ids or [] -%}{{ ", " if not loop.first else "" }}{% if id in source_index %}<a href="#source-{{ source_index[id] }}">{{ id }}</a>{% else %}{{ id }}{% endif -%}{%- else -%}미확인{%- endfor -%}
+{%- endmacro %}
+{% macro notes(values) -%}
+{% if values %}<ul>{% for value in values %}<li>{{ value }}</li>{% endfor %}</ul>{% endif %}
+{%- endmacro %}
+{% macro cost_provenance(method, work_count, note=none) -%}
+{%- if method -%}{{ method|cost_method }}{%- endif -%}
+{%- if work_count is not none -%} · 보수 작업 {{ work_count|qty }}{%- endif -%}
+{%- if note -%} · {{ note }}{%- endif -%}
+{%- endmacro %}
+{% macro verification(v) %}
+{% if v %}<section><h2>저장된 검증 결과</h2>
+<p>버전 {{ v.get('version')|shown }}</p>
+{% for key, label in [('metric1','재파손'), ('metric2','위험 격자')] %}
+{% set m = v.get(key) or {} %}<p>{{ label }} · {% if m.get('status') == 'done' %}상위 {{ m.get('k')|qty('곳') }} · 모델 {{ m.get('model_hits')|qty('곳') }} · 기준선 {{ m.get('baseline_hits')|qty('곳') }}{% else %}미확인{% endif %}{% if m.get('note') %} · {{ m.get('note') }}{% endif %}</p>
+{% endfor %}</section>{% else %}<p class="note">저장된 검증 결과 없음</p>{% endif %}
+{% endmacro %}
+<header>
+<h1>{{ data.title }}</h1>
+<p class="note">CityFlow AI · {% if data.report_generation_mode == 'LLM' %}생성형 AI 설명 포함{% elif data.report_generation_mode == 'FALLBACK' %}템플릿 대체 보고서{% else %}템플릿 보고서{% endif %} · 담당자 검토용</p>
+{% if data.result_id or data.data_version %}<p>결과 ID {{ data.result_id|shown }} · 데이터 버전 {{ data.data_version|shown }}</p>{% endif %}
+{% if data.data_as_of is mapping %}{% for label, value in data.data_as_of.items() %}<p>{{ label }} 기준일 {{ value|shown }}</p>{% endfor %}
+{% elif data.data_as_of %}<p>데이터 기준일 {{ data.data_as_of }}</p>{% endif %}
+</header>
+{% if data.ai_narrative %}<section aria-label="생성형 AI가 구성한 검토 의견"><h2>생성형 AI가 구성한 검토 의견</h2>
+{{ notes(data.ai_narrative.summary) }}
+<h3>후속 조치</h3>{{ notes(data.ai_narrative.actions) }}
+<h3>분석 한계</h3>{{ notes(data.ai_narrative.limitations) }}
+</section>{% endif %}
+{% block content %}{% endblock %}
+{% if data.warnings %}<section class="warning"><h2>경고와 확인 사항</h2>{{ notes(data.warnings) }}</section>{% endif %}
+<footer><h2>출처</h2>
+{% if data.sources %}<dl>
+{% for source in data.sources %}
+<dt id="source-{{ source_index[source.id] }}">{{ source.id }} · {{ (source.get('title') or source.get('name') or source.get('source'))|shown('자료명 미확인') }}</dt>
+{% set url = (source.get('url') or source.get('source_url'))|source_url %}
+<dd>{% if source.get('basis') %}{{ source.get('basis')|basis }} · {% endif %}{% if source.get('source_year') %}{{ source.get('source_year') }}년 · {% endif %}{% if url %}<a href="{{ url }}">자료 원문</a> {% endif %}{{ source.get('note') or '' }}</dd>
+{% endfor %}</dl>{% else %}<p>출처 스냅샷 없음</p>{% endif %}
+</footer></main></body></html>

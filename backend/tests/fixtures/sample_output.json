@@ -1,0 +1,290 @@
+{
+  "assess_risk": {
+    "items": [
+      {
+        "cluster_id": "D-20250630-0003",
+        "risk_score": 1.0,
+        "risk_rank": 1,
+        "method": "rule",
+        "components": {
+          "count_score": 1.0,
+          "recur_score": 1.0,
+          "area_score": 1.0,
+          "early_recur_score": 1.0
+        },
+        "warnings": []
+      },
+      {
+        "cluster_id": "D-20250630-0001",
+        "risk_score": 0.3598,
+        "risk_rank": 2,
+        "method": "rule",
+        "components": {
+          "count_score": 0.4167,
+          "recur_score": 0.4,
+          "area_score": 0.3487,
+          "early_recur_score": 0.25
+        },
+        "warnings": []
+      },
+      {
+        "cluster_id": "D-20250630-0002",
+        "risk_score": 0.0,
+        "risk_rank": 3,
+        "method": "rule",
+        "components": {
+          "count_score": 0.0,
+          "recur_score": 0.0,
+          "area_score": 0.0,
+          "early_recur_score": 0.0
+        },
+        "warnings": []
+      }
+    ],
+    "metadata": {
+      "prediction_date": "2025-06-30",
+      "method": "rule",
+      "model_version": null,
+      "config_hash": "620081b63ebb",
+      "cluster_count": 3,
+      "source_ids": [
+        "S-01"
+      ]
+    }
+  },
+  "estimate_cost": {
+    "items": [
+      {
+        "cluster_id": "D-20250630-0001",
+        "initial_repair_cost": {
+          "value_won": 562500,
+          "area_m2": 12.5,
+          "cost_per_m2_won": 45000,
+          "basis": "estimated",
+          "source_ids": [],
+          "note": "보수면적 12.5㎡ × 45,000원/㎡"
+        },
+        "annual_recurrence_cost": {
+          "value_won": 1806900,
+          "recur_count": 3,
+          "per_repair_won": 562500,
+          "claim_cost_won": 119400,
+          "basis": "estimated",
+          "source_ids": [
+            "S-03"
+          ],
+          "note": null
+        },
+        "total_project_cost_won": 562500,
+        "warnings": []
+      },
+      {
+        "cluster_id": "D-20250630-0002",
+        "initial_repair_cost": {
+          "value_won": 189000,
+          "area_m2": 4.2,
+          "cost_per_m2_won": 45000,
+          "basis": "estimated",
+          "source_ids": [],
+          "note": "보수면적 4.2㎡ × 45,000원/㎡"
+        },
+        "annual_recurrence_cost": {
+          "value_won": 228800,
+          "recur_count": 1,
+          "per_repair_won": 189000,
+          "claim_cost_won": 39800,
+          "basis": "estimated",
+          "source_ids": [
+            "S-03"
+          ],
+          "note": null
+        },
+        "total_project_cost_won": 189000,
+        "warnings": []
+      },
+      {
+        "cluster_id": "D-20250630-0003",
+        "initial_repair_cost": {
+          "value_won": 1260000,
+          "area_m2": 28.0,
+          "cost_per_m2_won": 45000,
+          "basis": "estimated",
+          "source_ids": [],
+          "note": "보수면적 28.0㎡ × 45,000원/㎡"
+        },
+        "annual_recurrence_cost": {
+          "value_won": 7798800,
+          "recur_count": 6,
+          "per_repair_won": 1260000,
+          "claim_cost_won": 238800,
+          "basis": "estimated",
+          "source_ids": [
+            "S-03"
+          ],
+          "note": null
+        },
+        "total_project_cost_won": 1260000,
+        "warnings": []
+      }
+    ],
+    "cost_params_used": {
+      "repave_cost_per_m2_won": 45000,
+      "per_repair_cost_won": null,
+      "damage_claim_probability": 0.02,
+      "damage_claim_avg_won": 1990000
+    }
+  },
+  "optimize_budget": {
+    "status": "optimal",
+    "budget": {
+      "input_won": 50000000,
+      "spent_won": 2011500,
+      "remaining_won": 47988500
+    },
+    "by_sector": {
+      "safety_won": 0,
+      "road_won": 2011500
+    },
+    "weights_used": {
+      "safety": 0.3,
+      "road": 0.7,
+      "equity": 0.1
+    },
+    "selected": [
+      {
+        "candidate_id": "D-20250630-0003",
+        "candidate_name": "포트홀 군집 D-20250630-0003",
+        "treatment_id": "T-REPAVE",
+        "treatment_name": "절삭 재포장",
+        "sector": "road",
+        "cost_won": 1260000,
+        "benefit_won": 7798800,
+        "weighted_score": 8032764,
+        "equity_index": 0.3,
+        "bc_ratio": 6.1895,
+        "must_include": false,
+        "score_method": "rule",
+        "basis_tags": [
+          "estimated"
+        ],
+        "source_ids": [],
+        "warnings": []
+      },
+      {
+        "candidate_id": "D-20250630-0001",
+        "candidate_name": "포트홀 군집 D-20250630-0001",
+        "treatment_id": "T-REPAVE",
+        "treatment_name": "절삭 재포장",
+        "sector": "road",
+        "cost_won": 562500,
+        "benefit_won": 1806900,
+        "weighted_score": 1861107,
+        "equity_index": 0.3,
+        "bc_ratio": 3.2123,
+        "must_include": false,
+        "score_method": "rule",
+        "basis_tags": [
+          "estimated"
+        ],
+        "source_ids": [],
+        "warnings": []
+      },
+      {
+        "candidate_id": "D-20250630-0002",
+        "candidate_name": "포트홀 군집 D-20250630-0002",
+        "treatment_id": "T-REPAVE",
+        "treatment_name": "절삭 재포장",
+        "sector": "road",
+        "cost_won": 189000,
+        "benefit_won": 228800,
+        "weighted_score": 235664,
+        "equity_index": 0.3,
+        "bc_ratio": 1.2106,
+        "must_include": false,
+        "score_method": "rule",
+        "basis_tags": [
+          "estimated"
+        ],
+        "source_ids": [],
+        "warnings": []
+      }
+    ],
+    "held": [],
+    "assumptions_used": {
+      "analysis_years": 5,
+      "discount_rate": 0.045,
+      "price_base_year": 2025,
+      "basis": "assumed"
+    },
+    "solver": {
+      "name": "CP-SAT",
+      "time_ms": 5,
+      "optimal_proven": true,
+      "seed": 42,
+      "tie_break": "score_desc, cost_asc, id_asc"
+    },
+    "warnings": []
+  },
+  "compare_baselines": {
+    "cityflow": {
+      "selected_ids": [
+        "D-20250630-0003",
+        "D-20250630-0001",
+        "D-20250630-0002"
+      ],
+      "total_cost_won": 2011500,
+      "total_benefit_won": 9834500,
+      "count": 3
+    },
+    "baselines": {
+      "receipt_order": {
+        "selected_ids": [
+          "D-20250630-0003",
+          "D-20250630-0001",
+          "D-20250630-0002"
+        ],
+        "total_cost_won": 2011500,
+        "total_benefit_won": 9834500,
+        "count": 3,
+        "sort_criterion": "가장 오래된 접수일 → ID 순",
+        "overlap_with_cityflow": 3,
+        "warnings": []
+      },
+      "count_order": {
+        "selected_ids": [
+          "D-20250630-0003",
+          "D-20250630-0001",
+          "D-20250630-0002"
+        ],
+        "total_cost_won": 2011500,
+        "total_benefit_won": 9834500,
+        "count": 3,
+        "sort_criterion": "발생 건수 내림차순 → ID 순",
+        "overlap_with_cityflow": 3,
+        "warnings": []
+      },
+      "risk_order": {
+        "selected_ids": [
+          "D-20250630-0001",
+          "D-20250630-0002",
+          "D-20250630-0003"
+        ],
+        "total_cost_won": 2011500,
+        "total_benefit_won": 9834500,
+        "count": 3,
+        "sort_criterion": "위험도 점수 내림차순 → ID 순",
+        "overlap_with_cityflow": 3,
+        "warnings": []
+      }
+    },
+    "comparison_note": "가정된 비교 기준선이다. 실제 공공기관의 기존 처리 방식이라고 단정하지 않는다."
+  },
+  "generate_report": {
+    "kind": "budget_summary",
+    "format": "dict",
+    "template_mode": true,
+    "data_as_of": {},
+    "sources": [],
+    "warnings": []
+  }
+}

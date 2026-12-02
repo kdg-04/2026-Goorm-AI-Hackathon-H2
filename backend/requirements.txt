@@ -1,0 +1,15 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.3
+httpx==0.28.1
+pytest==8.3.4
+pytest-asyncio==0.24.0
+# 팀장 엔진 의존성 — engine-3.1/requirements.txt 버전에 맞춤
+numpy==2.4.2
+pandas==2.3.3
+PyYAML==6.0.3
+ortools==9.15.6755
+jinja2==3.1.6
+scikit-learn==1.8.0
+scipy==1.17.0
+joblib==1.5.3

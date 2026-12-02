@@ -1,0 +1,62 @@
+{% extends 'report_base.html' %}
+{% block content %}
+{% set c = data.candidate %}
+{% set hist = c.get('repair_history') %}
+<section><h2>대상 시설과 위치</h2>
+{% if c %}<table>
+<tr><th scope="row">시설 ID</th><td>{{ (c.get('id') or c.get('candidate_id'))|shown }}</td></tr>
+<tr><th scope="row">시설명</th><td>{{ (c.get('name') or c.get('candidate_name'))|shown }}</td></tr>
+<tr><th scope="row">위치</th><td>{% if c.get('location_name') %}{{ c.get('location_name') }} · {% endif %}위도 {{ c.get('lat')|shown }} · 경도 {{ c.get('lon')|shown }}</td></tr>
+<tr><th scope="row">보수 상태</th><td>{{ c.get('completion_status')|status }}</td></tr>
+</table>{% else %}<p>시설 스냅샷 미확인</p>{% endif %}
+</section>
+<section><h2>연결된 미처리 민원</h2>
+{% for key, label in [('unresolved_complaint_ids','미처리'),('completed_complaint_ids','완료'),('unknown_complaint_ids','상태 미확인')] %}
+{% set ids = c.get(key) %}
+<p>{{ label }} · {% if ids is none %}미확인{% elif ids|length == 0 %}0건{% else %}{{ ids|length }}건 {{ ids|join(', ') }}{% endif %}</p>
+{% endfor %}
+</section>
+<section><h2>과거 보수 이력</h2>
+<p>전체 발생 {{ c.get('record_count')|qty }} · 과거 재발 {{ c.get('recur_count')|qty }} · 조기 재발 {{ c.get('early_recur_count')|qty }}</p>
+{% if hist %}<table>
+<tr><th scope="col">완료일</th><th scope="col">기록 면적</th><th scope="col">작업</th><th scope="col">출처</th></tr>
+{% for row in hist %}<tr><td>{{ row.get('completed_at')|shown }}</td><td>{{ row.get('repair_area_m2')|qty('㎡') }}</td><td>{{ row.get('work_type')|shown }}</td><td>{{ refs(row.get('source_ids')) }}</td></tr>{% endfor %}
+</table>{% elif hist is not none %}<p>기록된 완료 이력 0건</p>{% else %}<p>개별 완료 이력 미확인</p>{% endif %}
+</section>
+<section><h2>위험 평가와 조치</h2>
+{% for item in data.risk %}
+<table>
+<tr><th scope="row">위험 점수</th><td>{{ item.get('risk_score')|shown }}</td></tr>
+<tr><th scope="row">위험 등급</th><td>{{ item.get('risk_level')|shown }}</td></tr>
+<tr><th scope="row">평가 방식</th><td>{{ item.get('method')|method }}</td></tr>
+<tr><th scope="row">평가 근거</th><td>{{ item.get('risk_basis')|shown }}{% if item.get('data_quality') %} · {{ item.get('data_quality') }}{% endif %}</td></tr>
+<tr><th scope="row">필수 조치</th><td>{% if item.get('must_include') is sameas true %}검토 대상{% elif item.get('must_include') is sameas false %}지정 기록 없음{% else %}미확인{% endif %}{% if item.get('must_include_reason') %} · {{ item.get('must_include_reason') }}{% endif %}</td></tr>
+<tr><th scope="row">현장 확인</th><td>{% if item.get('needs_field_check') is sameas true %}필요{% elif item.get('needs_field_check') is sameas false %}요청 기록 없음{% else %}미확인{% endif %}{% if item.get('needs_field_check_reason') %} · {{ item.get('needs_field_check_reason') }}{% endif %}</td></tr>
+</table>
+{% if data.report_generation_mode and item.get('method') == 'model' %}<p class="note">포트홀 재발 예측 점수 {{ item.get('risk_score')|shown }} · LR 모델 출력이며 현장 재발률과 사고 확률은 별도 검증이 필요합니다.</p>{% endif %}
+{% if item.get('components') %}<ul>{% for key,value in item.get('components').items() %}<li>{{ key }} · {{ value|shown }}</li>{% endfor %}</ul>{% endif %}
+{{ notes(item.get('warnings')) }}
+{% else %}<p>위험 평가 스냅샷 없음</p>{% endfor %}
+{% if data.risk_metadata.get('prediction_date') or data.risk_metadata.get('model_version') %}<p>예측 기준일 {{ data.risk_metadata.get('prediction_date')|shown }} · 모델 버전 {{ data.risk_metadata.get('model_version')|shown }}</p>{% endif %}
+{% if data.risk_metadata.get('level_criteria_note') %}<p class="note">{{ data.risk_metadata.get('level_criteria_note') }}</p>{% endif %}
+</section>
+<section><h2>예상 보수 비용과 근거</h2>
+{% if data.cost_parameters %}<p>㎡당 단가 {{ data.cost_parameters.get('repave_cost_per_m2_won')|won }} · 건당 단가 {{ data.cost_parameters.get('per_repair_cost_won')|won }} · {{ refs(data.cost_parameters.get('unit_cost_source_ids')) }}</p>{% endif %}
+{% for row in data.selected %}<p>선택한 처방 {{ row.get('treatment_name')|shown }} · 사업비 {{ row.get('cost_won')|won }} · 금전 편익 {{ row.get('benefit_won')|won }} · B/C {{ row.get('bc_ratio')|shown }}{% for tag in row.get('basis_tags') or [] %} · {{ tag|basis }}{% endfor %}{% if row.get('cost_estimation_method') %}<br>{{ cost_provenance(row.get('cost_estimation_method'), row.get('cost_repair_work_count'), row.get('cost_note')) }} · {{ refs(row.get('source_ids')) }}{% endif %}</p>{% endfor %}
+{% if data.cost %}<div class="table-wrap"><table>
+<tr><th scope="col">시설</th><th scope="col">항목</th><th scope="col">비용</th><th scope="col">분류</th><th scope="col">근거와 출처</th></tr>
+{% for item in data.cost %}
+{% for key,label in [('initial_repair_cost','현재 보수비'),('annual_recurrence_cost','연간 재발 비용 추정'),('historical_actual_repair_cost','과거 보수 지출')] %}
+{% set part = item.get(key) or {} %}
+<tr><td>{{ item.get('cluster_id')|shown }}</td><td>{{ label }}</td><td>{{ part.get('value_won')|won }}</td><td>{{ part.get('basis')|basis }}</td><td>{{ part.get('note')|shown }}{% if part.get('estimation_method') %} · {{ cost_provenance(part.get('estimation_method'), part.get('repair_work_count')) }}{% endif %}{% if part.get('area_m2') is not none %} · {{ part.get('area_m2')|qty('㎡') }}{% endif %} · {{ refs(part.get('source_ids')) }}{% set area_ref = part.get('area_reference') or {} %}{% if area_ref %}<br>완료 기록 {{ area_ref.get('sample_count')|qty }} · 완료일 상한 {{ area_ref.get('completion_cutoff_inclusive')|shown }} · 카탈로그 등록일 {{ area_ref.get('public_catalog_registered_on')|shown }}{% if area_ref.get('retrospective_scenario_only') %} · 사후 비교용{% endif %}{% endif %}</td></tr>
+{% endfor %}{% if item.get('warnings') %}<tr><td colspan="5">{{ notes(item.get('warnings')) }}</td></tr>{% endif %}
+{% endfor %}</table></div>{% else %}<p>보수 비용 스냅샷 미확인</p>{% endif %}
+{% for row in data.held %}<p>계획 상태 · {{ row.get('reason')|hold }} · {{ row.get('detail')|shown }}</p>{% endfor %}
+</section>
+<section><h2>권고 사항과 분석 한계</h2>
+{% if c.get('recommendations') %}{{ notes(c.get('recommendations')) }}{% else %}<p>담당자는 미처리 상태, 현장 안전 및 보수 공법·면적·견적을 확인합니다.</p>{% endif %}
+<p>위험 점수는 같은 범위 안에서 산정한 상대 우선순위입니다. 현장 안전이나 실제 사고 확률은 별도 판단이 필요합니다.</p>
+{{ notes(c.get('limitations')) }}
+</section>
+{{ verification(data.validation_snapshot) }}
+{% endblock %}

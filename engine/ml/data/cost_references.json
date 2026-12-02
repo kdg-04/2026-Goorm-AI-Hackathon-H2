@@ -1,0 +1,344 @@
+{
+  "_meta": {
+    "description": "도로 보수 비용 참조 데이터. Phase 2.0 조사 결과 반영.",
+    "created": "2026-11-28",
+    "updated": "2026-11-28",
+    "phase": "2.0",
+    "data_collection_note": "공식 공단 예산액·공사수량 계획과 추정 단가를 구분한다. 개별 보수 실지급액은 미확인."
+  },
+  "repair_unit_costs": {
+    "_note": "도로 보수 공법별 단가. 대구 실적(ACTUAL)과 전국 참조(ESTIMATED/REFERENCE)를 구분한다.",
+    "profiles": [
+      {
+        "id": "COST-01",
+        "name": "포트홀 긴급보수 (소파보수 표층 C-TYPE)",
+        "description": "표준품셈 C형 산발 작업의 참고 추정. 유효 포장시간 3시간 이상과 50㎡/일 등 원문 작업 조건을 확인한다.",
+        "cost_per_m2_won": 120000,
+        "cost_range_low_won": 100000,
+        "cost_range_high_won": 150000,
+        "basis": "estimated",
+        "source": "건설공사 표준품셈 2026 소파보수(표층) C-TYPE(86,950원/m² 시공비) + 아스콘 5cm(11,000원/m²) + 택코트(500원/m²) + 간접비 25%",
+        "source_url": "https://5bunsulgye.co.kr/base/calculation-basis/620",
+        "source_year": "2026",
+        "region": "전국 (표준품셈)",
+        "note": "시공비+재료+간접비 포함, 부가세 별도. 개소당 5~20만원(업계 견적)과 범위 일치.",
+        "standard_source_url": "https://www.codil.or.kr/filebank/files/202601/helpdesk/FILE_000000000011032_3.PDF?atchFileId=FILE_000000000011032&fileSn=3",
+        "unit_price_verification": "이전 가정 단가. 공식 품셈은 시공 조건·투입량 자료이며 확정 단가가 아니다. Phase 2.1의 공법 확인이 없는 후보에 자동 적용하지 않는다."
+      },
+      {
+        "id": "COST-02",
+        "name": "부분 패칭 (소파보수 표층 B-TYPE)",
+        "description": "표준품셈 B형의 참고 추정. 유효 포장시간 5시간 이상과 140㎡/일 등 원문 작업 조건을 확인한다.",
+        "cost_per_m2_won": 55000,
+        "cost_range_low_won": 45000,
+        "cost_range_high_won": 65000,
+        "basis": "estimated",
+        "source": "건설공사 표준품셈 2026 소파보수(표층) B-TYPE(31,054원/m² 시공비) + 아스콘 5cm + 간접비 25%",
+        "source_url": "https://5bunsulgye.co.kr/base/calculation-basis/620",
+        "source_year": "2026",
+        "region": "전국 (표준품셈)",
+        "note": "시공비+재료+간접비 포함.",
+        "standard_source_url": "https://www.codil.or.kr/filebank/files/202601/helpdesk/FILE_000000000011032_3.PDF?atchFileId=FILE_000000000011032&fileSn=3",
+        "unit_price_verification": "이전 가정 단가. 공식 품셈은 시공 조건·투입량 자료이며 확정 단가가 아니다. Phase 2.1의 공법 확인이 없는 후보에 자동 적용하지 않는다."
+      },
+      {
+        "id": "COST-03",
+        "name": "절삭 오버레이 (대구 계획예산 참조)",
+        "description": "계획 포장보수의 예산액/계획면적 참고값. 개별 시설 지급액 미확인.",
+        "cost_per_m2_won": 35000,
+        "cost_range_low_won": 28000,
+        "cost_range_high_won": 40000,
+        "basis": "estimated",
+        "source": "대구공공시설관리공단 도로포장 공사감독 실명제 2023·2024년의 예산액 및 보수면적",
+        "source_url": "https://www.dgsisul.or.kr/board/adinfo_board/download.php?board_name=adinfo1&idx=809",
+        "source_year": "2024",
+        "region": "대구",
+        "note": "35,000원/㎡는 시나리오용 선택값. 대면적 계획공사에서 관측한 예산액/면적이며 입찰 단가나 지급액과 다르다.",
+        "published_budget_reference": [
+          {
+            "year": 2024,
+            "area_m2": 94600,
+            "unit_won": 28044,
+            "budget_won": 2653000000,
+            "record_type": "published_budget_and_planned_area"
+          },
+          {
+            "year": 2023,
+            "area_m2": 80116,
+            "unit_won": 36123,
+            "budget_won": 2894000000,
+            "record_type": "published_budget_and_planned_area"
+          }
+        ]
+      },
+      {
+        "id": "COST-04",
+        "name": "덧씌우기 (오버레이)",
+        "description": "기존 포장 위에 새 아스팔트를 덮는 보수.",
+        "cost_per_m2_won": 32000,
+        "cost_range_low_won": 25000,
+        "cost_range_high_won": 37000,
+        "basis": "estimated",
+        "source": "지자체 단가계약 참고값 (출처 지역 불명) + 토목정보센터 2025",
+        "source_year": "2025",
+        "region": "불명 (대구 아님)",
+        "note": "대구 단가로 표시하지 않음. 지역/연도/계약 조건에 따라 달라짐.",
+        "unit_price_verification": "지역과 계약 조건을 확인하지 못한 참고 추정값."
+      },
+      {
+        "id": "COST-05",
+        "name": "전면 재포장 (도로복구 A-TYPE)",
+        "description": "표층+기층+보조기층 전체 복구. 대면적 기준.",
+        "cost_per_m2_won": 90000,
+        "cost_range_low_won": 70000,
+        "cost_range_high_won": 120000,
+        "basis": "estimated",
+        "source": "건설공사 표준품셈 2026 소파보수(도로복구) A-TYPE(59,243원/m² 시공비) + 아스콘 10cm + 간접비",
+        "source_url": "https://5bunsulgye.co.kr/base/calculation-basis/634",
+        "source_year": "2026",
+        "region": "전국 (표준품셈)",
+        "standard_source_url": "https://www.codil.or.kr/filebank/files/202601/helpdesk/FILE_000000000011032_3.PDF?atchFileId=FILE_000000000011032&fileSn=3",
+        "unit_price_verification": "가정 단가. 공식 표준품셈은 작업량 기준이며 현재 금액을 고시하지 않음."
+      }
+    ]
+  },
+  "accident_social_costs": {
+    "_note": "교통사고 사회적 비용. 도로교통공단 발표 기준.",
+    "source": "도로교통공단 교통사고비용 추계(2023년 기준)",
+    "source_id": "S-01",
+    "per_fatality_won": 384000000,
+    "per_serious_injury_won": 58000000,
+    "per_minor_injury_won": 7600000,
+    "per_reported_injury_won": 2110000,
+    "note": "교통사고 발생 시 사회적 비용 추계. 포트홀로 인한 사고 발생 확률과는 별개이다. 포트홀 보수가 이 비용을 직접 절감한다고 가정하지 않는다."
+  },
+  "damage_claims": {
+    "_note": "도로 영조물 하자 배상 참조.",
+    "source": "한국도로공사 포트홀 피해배상 현황(공공데이터포털) + 대구 안전사고 통계(매일신문 2025.9.3)",
+    "source_id": "S-03",
+    "avg_claim_per_case_won": 1990000,
+    "claim_range_low_won": 500000,
+    "claim_range_high_won": 5000000,
+    "daegu_stats": {
+      "safety_incidents_5yr": 137,
+      "compensation_completed": 33,
+      "source": "매일신문 2025.9.3, 대구시 도로포장 불량 안전사고",
+      "source_url": "https://www.imaeil.com/page/view/2025090313343587240"
+    },
+    "note": "고속도로 기반 통계이며 시내 도로와 차이 있음. 대구 5년간 137건 사고 중 33건 보상 완료.",
+    "region": "전국 (고속도로 중심) + 대구 사고 건수"
+  },
+  "budget_scenarios": {
+    "_note": "시연용 예산 시나리오. 공단 2023~2024년 도로포장 보수 예산액은 사업 규모 참고용이며 현재 사용 가능 예산은 담당자 입력.",
+    "daegu_reference": {
+      "annual_road_repair_won": [
+        2653000000,
+        2894000000
+      ],
+      "source": "대구공공시설관리공단 공사감독 실명제 2023·2024년의 공개 예산액"
+    },
+    "scenarios": [
+      {
+        "id": "BUD-01",
+        "name": "소규모 긴급",
+        "budget_won": 5000000,
+        "description": "소규모 긴급 보수 예산 (500만원)"
+      },
+      {
+        "id": "BUD-02",
+        "name": "소규모",
+        "budget_won": 10000000,
+        "description": "소규모 보수 예산 (1,000만원)"
+      },
+      {
+        "id": "BUD-03",
+        "name": "중규모",
+        "budget_won": 30000000,
+        "description": "중규모 보수 예산 (3,000만원)"
+      },
+      {
+        "id": "BUD-04",
+        "name": "중규모 확장",
+        "budget_won": 50000000,
+        "description": "중규모 확장 보수 예산 (5,000만원)"
+      },
+      {
+        "id": "BUD-05",
+        "name": "대규모",
+        "budget_won": 100000000,
+        "description": "대규모 보수 예산 (1억원)"
+      },
+      {
+        "id": "BUD-06",
+        "name": "대규모 확장",
+        "budget_won": 300000000,
+        "description": "대규모 확장 보수 예산 (3억원)"
+      }
+    ]
+  },
+  "sensitivity_ranges": {
+    "_note": "민감도 분석 범위. 비용 ±10/20/30%, 가중치 변동, 예산 변동.",
+    "cost_variation_pct": [
+      10,
+      20,
+      30
+    ],
+    "weight_presets": [
+      {
+        "name": "안전 위주",
+        "safety": 0.8,
+        "road": 0.2,
+        "equity": 0.1
+      },
+      {
+        "name": "도로 위주",
+        "safety": 0.3,
+        "road": 0.7,
+        "equity": 0.1
+      },
+      {
+        "name": "균형",
+        "safety": 0.5,
+        "road": 0.5,
+        "equity": 0.1
+      },
+      {
+        "name": "형평 강조",
+        "safety": 0.4,
+        "road": 0.4,
+        "equity": 0.3
+      }
+    ]
+  },
+  "daegu_road_condition": {
+    "_note": "대구 도로 상태 현황. 발표 근거 자료.",
+    "d_grade_pct": 19.0,
+    "e_grade_pct": 5.6,
+    "de_total_pct": 24.6,
+    "pothole_5yr_total": 31000,
+    "pothole_daily_avg": 17,
+    "unrepaired_area_m2_2022": 147000,
+    "road_km_managed_by_dpfc": 930,
+    "source": "매일신문 2025.9.3, 조경구 대구시의원 본회의 발언",
+    "source_url": "https://www.imaeil.com/page/view/2025090313343587240",
+    "basis": "reference"
+  },
+  "data_collection_log": {
+    "_note": "Phase 2.0 비용 데이터 수집 경과",
+    "searched_sources": [
+      {
+        "name": "건설공사 표준품셈 2026",
+        "result": "소파보수 공법별 단가 확보 (5분설계)"
+      },
+      {
+        "name": "대구공공시설관리공단 공사감독 실명제",
+        "result": "도로포장 보수 사업비/면적/단가 확보 (2023~2024)"
+      },
+      {
+        "name": "도로교통공단 교통사고비용 추계",
+        "result": "사회적 비용 단가 확보"
+      },
+      {
+        "name": "한국도로공사 포트홀 피해배상 현황",
+        "result": "건당 평균 배상금액 확보"
+      },
+      {
+        "name": "매일신문 대구 도로 포장 현황 기사",
+        "result": "대구 도로 상태, 사고 건수 확보"
+      },
+      {
+        "name": "토목정보센터",
+        "result": "지자체 단가 참고값 확보 (출처 지역 불명)"
+      },
+      {
+        "name": "data.daegu.go.kr",
+        "result": "404 — 접근 불가"
+      },
+      {
+        "name": "g2b.go.kr 조달청",
+        "result": "페이지 없음"
+      },
+      {
+        "name": "cost.kict.re.kr",
+        "result": "404"
+      },
+      {
+        "name": "lofin.mois.go.kr",
+        "result": "ECONNREFUSED"
+      },
+      {
+        "name": "KOSIS 도로 포장 현황",
+        "result": "SSO 인증 필요, 직접 접근 불가"
+      }
+    ],
+    "conclusion": "공단 공개 예산액, 나라장터 공사 예정금액 및 공내역서 수량을 확보했다. 대구의 지급액과 개별 포트홀 확정 단가는 미확인."
+  },
+  "official_source_files": [
+    {
+      "name": "daegu-council-2024-settlement.pdf",
+      "url": "https://council.daegu.go.kr/attach/bbs/notice/8e9bf6564167150e6bbaae81cf98299f.pdf",
+      "sha256": "38d43587ac156db61fa8cb92549b0d40107f7e1d78d6958fd8dfacfc7e3952bb"
+    },
+    {
+      "name": "daegu-2026-maecheon-bid.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01325868&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=07",
+      "sha256": "d5bef5af86d6f2bf67a452aefa86082cf8f426d9c6d939bcf32b66a1a7fec181"
+    },
+    {
+      "name": "daegu-2026-maecheon-spec.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01325868&bidPbancOrd=000&fileSeq=3&fileType=&prcmBsneSeCd=07",
+      "sha256": "6ae9f6bffa5bfe1a233cacf02b645b26d03d9ea6f0f98f26b43c870aba9e6360"
+    },
+    {
+      "name": "codil-2026-standard-prices.pdf",
+      "url": "https://www.codil.or.kr/filebank/files/202601/helpdesk/BBS_202601021024178292.pdf?atchFileId=FILE_000000000011034&fileSn=2",
+      "sha256": "8d734670c954f5fb36749f9d98972d5de21969c1b691fcd07d24decf9585d1ca"
+    },
+    {
+      "name": "codil-2026-standard-spec.pdf",
+      "url": "https://www.codil.or.kr/filebank/files/202601/helpdesk/FILE_000000000011032_3.PDF?atchFileId=FILE_000000000011032&fileSn=3",
+      "sha256": "cc226366b633a4e7d479ee55298318d9959dc988a910875c2ee775d958ee944b"
+    },
+    {
+      "name": "dpfc-2024-works.zip",
+      "url": "https://www.dgsisul.or.kr/board/adinfo_board/download.php?board_name=adinfo1&idx=809",
+      "sha256": "2646270b053dabb9b2db2b329b17bdf0e613858809f056237ad5da7e9be774b3"
+    },
+    {
+      "name": "dpfc-2023-works.zip",
+      "url": "https://www.dgsisul.or.kr/board/adinfo_board/download.php?board_name=adinfo1&idx=158",
+      "sha256": "568c27741e13df8c6bc185eff712dec644a601c87303d4acfd24fb6f94b35983"
+    },
+    {
+      "name": "daegu-2026-maecheon-rebid.pdf",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01565794&bidPbancOrd=001&fileSeq=1&fileType=&prcmBsneSeCd=07",
+      "sha256": "b0d0ea75469367317b26f2283514e88772d368bd59c2e5f26b0ddb7e6fbef93f"
+    },
+    {
+      "name": "daegu-2026-maecheon-blank-design.xlsx",
+      "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01565794&bidPbancOrd=001&fileSeq=2&fileType=&prcmBsneSeCd=07",
+      "sha256": "af78d73019cf57777c4c04ec97507d547817fa139fb5a938b9a068909ebe1e6b"
+    }
+  ],
+  "public_budget_and_design": {
+    "dpfc_2023": {
+      "budget_won": 2894000000,
+      "planned_area_m2": 80116,
+      "budget_per_planned_m2_won": 36123
+    },
+    "dpfc_2024": {
+      "budget_won": 2653000000,
+      "planned_area_m2": 94600,
+      "budget_per_planned_m2_won": 28044
+    },
+    "maecheon_rebid": {
+      "notice_id": "R26BK01565794-001",
+      "base_bid_won": 141982000,
+      "milling_overlay_B_type_m2": 10478,
+      "priced_item_rates_available": false
+    },
+    "paid_amount_won": null,
+    "confirmed_pothole_unit_rate_won": null,
+    "confirmed_available_budget_won": null
+  }
+}
